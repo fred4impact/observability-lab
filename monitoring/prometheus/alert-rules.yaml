@@ -1,0 +1,8 @@
+groups:
+- name: slo.alerts
+  rules:
+  - alert: HighErrorBudgetBurn
+    expr: demo_app:availability < 0.999
+    for: 5m
+    labels:
+      severity: critical

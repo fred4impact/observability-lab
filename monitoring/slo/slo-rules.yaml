@@ -1,0 +1,16 @@
+groups:
+- name: slo.rules
+  rules:
+  - record: demo_app:availability
+    expr: |
+      sum(rate(http_requests_total{status!="500"}[5m]))
+      /
+      sum(rate(http_requests_total[5m]))
+  - record: demo_app:latency
+    expr: |
+      avg(http_request_latency_seconds) by (method, endpoint)
+  - record: demo_app:error_rate
+    expr: |
+      sum(rate(http_requests_total{status="500"}[5m]))
+      /
+      sum(rate(http_requests_total[5m]))
